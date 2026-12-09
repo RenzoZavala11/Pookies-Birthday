@@ -1,0 +1,946 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Press+Start+2P&display=swap');
+
+:root {
+    --pink: #e66c9e;
+    --pink-light: #ffd6e8;
+    --pink-soft: #fff0f6;
+    --pink-dark: #bb7196;
+    --text: #98758a;
+    --white: #ffffff;
+    --shadow: rgba(190, 85, 135, 0.18);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    min-height: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Quicksand', sans-serif;
+    background: #fce4ef;
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.birthday-container {
+    min-height: 100vh;
+    min-height: 100svh;
+    width: 100%;
+    padding: 30px 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 12% 10%, #fff5fa 0, transparent 34%),
+        radial-gradient(circle at 90% 85%, #ffeaf3 0, transparent 35%),
+        linear-gradient(135deg, #ffd6e8, #f8b8d4, #fce4ef);
+}
+
+.welcome-card {
+    width: min(100%, 550px);
+    padding: 48px 34px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.84);
+    border: 3px solid rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    box-shadow: 0 15px 50px var(--shadow);
+    backdrop-filter: blur(10px);
+    animation: appear 0.9s ease both;
+}
+
+.top-label,
+.bottom-label {
+    color: #d77ba4;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.8;
+}
+
+.bottom-label {
+    display: block;
+    margin-top: 30px;
+}
+
+h1 {
+    color: var(--pink);
+    font-size: clamp(26px, 6vw, 38px);
+    line-height: 1.35;
+    margin-bottom: 12px;
+}
+
+h2 {
+    color: var(--pink-dark);
+    font-size: clamp(18px, 4vw, 22px);
+    margin-bottom: 20px;
+}
+
+.welcome-card p {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.85;
+    margin-bottom: 24px;
+}
+
+.boie-intro {
+    color: #d77ba4;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.start-button {
+    display: inline-block;
+    border: none;
+    border-radius: 50px;
+    padding: 16px 26px;
+    background: linear-gradient(135deg, #f58bb8, #e86c9e);
+    color: white;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(232, 108, 158, 0.3);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.start-button:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow: 0 10px 25px rgba(232, 108, 158, 0.4);
+}
+
+.start-button:active {
+    transform: scale(0.95);
+}
+
+.start-button:focus-visible,
+.gift-container:focus-visible {
+    outline: 3px solid #bb7196;
+    outline-offset: 5px;
+}
+
+/* FLOATING HEARTS */
+
+.floating-heart {
+    position: absolute;
+    z-index: 0;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 35px;
+    pointer-events: none;
+    animation: float 5s infinite ease-in-out;
+}
+
+.heart-one {
+    top: 15%;
+    left: 10%;
+}
+
+.heart-two {
+    top: 25%;
+    right: 12%;
+    animation-delay: 1s;
+}
+
+.heart-three {
+    bottom: 15%;
+    left: 18%;
+    animation-delay: 2s;
+}
+
+.heart-four {
+    bottom: 20%;
+    right: 15%;
+    animation-delay: 3s;
+}
+
+/* SCENE TRANSITIONS */
+
+.scene-enter {
+    animation: sceneEnter 0.7s cubic-bezier(.2, .8, .2, 1) both;
+}
+
+@keyframes sceneEnter {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* BOIE SPRITES */
+
+.boie-sprite {
+    width: 190px;
+    height: 190px;
+    max-width: 65vw;
+    margin: 18px auto;
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: 400% 100%;
+    image-rendering: pixelated;
+}
+
+.boie-sprite.idle {
+    background-image: url("../assets/sprites/boie_idle.png");
+    animation: boieFrames 1.2s steps(4) infinite;
+}
+
+.boie-sprite.walk {
+    background-image: url("../assets/sprites/boie_walk.png");
+    animation: boieFrames 0.8s steps(4) infinite;
+}
+
+.boie-sprite.wave {
+    background-image: url("../assets/sprites/boie_wave.png");
+    animation: boieFrames 0.9s steps(4) infinite;
+}
+
+.boie-sprite.jump {
+    background-image: url("../assets/sprites/boie_jump.png"),
+        none;
+    animation:
+        boieFrames 0.8s steps(4) infinite,
+        boieJump 0.65s ease-in-out infinite;
+}
+
+@keyframes boieFrames {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 100% 0;
+    }
+}
+
+@keyframes boieJump {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-18px);
+    }
+}
+
+/* GIFT INTERACTION */
+
+.gift-container {
+    width: 160px;
+    height: 160px;
+    margin: 30px auto 20px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.gift-container:hover {
+    transform: scale(1.06);
+}
+
+.gift-box {
+    position: absolute;
+    width: 130px;
+    height: 95px;
+    bottom: 0;
+    left: 15px;
+    background: #f58bb8;
+    border-radius: 8px;
+    box-shadow: 0 8px 15px #e9a0c955;
+}
+
+.gift-ribbon {
+    position: absolute;
+    width: 24px;
+    height: 100%;
+    left: 53px;
+    background: #fff0f6;
+}
+
+.gift-lid {
+    position: absolute;
+    width: 150px;
+    height: 28px;
+    top: 40px;
+    left: 5px;
+    z-index: 2;
+    background: #e96e9f;
+    border-radius: 7px;
+    transition: transform 0.7s ease;
+}
+
+.gift-bow {
+    position: absolute;
+    width: 45px;
+    height: 30px;
+    top: 17px;
+    left: 57px;
+    z-index: 3;
+    border: 8px solid #fff0f6;
+    border-radius: 50%;
+}
+
+.gift-container.open .gift-lid {
+    transform: translateY(-65px) rotate(-20deg);
+}
+
+.gift-container.open {
+    animation: giftBounce 0.5s ease;
+}
+
+@keyframes giftBounce {
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+#boieGift {
+    transition: transform 0.3s ease;
+}
+
+#boieGift.jump {
+    animation:
+        boieFrames 0.8s steps(4) infinite,
+        boieJump 0.65s ease-in-out infinite;
+}
+
+/* BIRTHDAY PUPPY */
+
+.celebration-art {
+    display: block;
+    width: min(100%, 390px);
+    height: auto;
+    margin: 20px auto;
+    image-rendering: pixelated;
+    animation: puppyBounce 2s infinite ease-in-out;
+    filter: drop-shadow(0 8px 12px rgba(190, 85, 135, 0.15));
+}
+
+.celebration-puppy {
+    font-size: 85px;
+    margin: 15px 0;
+    animation: puppyBounce 1.5s infinite;
+}
+
+/* WISH CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    z-index: 10;
+    pointer-events: none;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* LOVE LETTER */
+
+.welcome-card.fifth-scene {
+    width: min(100%, 850px);
+    max-width: 850px;
+}
+
+.letter-icon {
+    font-size: 65px;
+    margin: 20px 0;
+    animation: puppyBounce 2s infinite;
+}
+
+.letter-paper {
+    width: 100%;
+    max-height: 68vh;
+    min-height: 190px;
+    margin: 20px auto;
+    padding: 34px 42px;
+    text-align: left;
+    background: #fff8fb;
+    border: 2px solid #f6c1d7;
+    border-radius: 18px;
+    box-shadow: 0 8px 20px #e9a0c922;
+    overflow-y: auto;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    scrollbar-color: #e9a0c3 #fff0f6;
+}
+
+.letter-paper p {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 2;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+}
+
+.letter-paper::-webkit-scrollbar {
+    width: 7px;
+}
+
+.letter-paper::-webkit-scrollbar-thumb {
+    background: #e9a0c3;
+    border-radius: 10px;
+}
+
+.letter-paper::-webkit-scrollbar-track {
+    background: #fff0f6;
+    border-radius: 10px;
+}
+
+.letter-signature {
+    display: block;
+    margin-top: 20px;
+    color: var(--pink);
+    font-weight: 700;
+    text-align: right;
+    animation: appear 1s ease;
+}
+
+#letterNext,
+#loveNext {
+    margin-top: 15px;
+}
+
+/* SIXTH SCENE */
+
+.sixth-scene {
+    overflow: hidden;
+}
+
+.world-animation {
+    position: relative;
+    height: 150px;
+    margin: 25px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.world-moon {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 65px;
+    background: linear-gradient(135deg, #ffe1ed, #f7a9ca);
+    box-shadow: 0 0 40px #f5a5c755;
+    animation: moonFloat 3s infinite ease-in-out;
+}
+
+.world-star,
+.world-heart {
+    position: absolute;
+    color: #e96e9f;
+    font-size: 30px;
+    animation: float 3s infinite ease-in-out;
+}
+
+.world-star {
+    top: 10px;
+    left: 20%;
+}
+
+.world-heart {
+    bottom: 10px;
+    right: 20%;
+    animation-delay: 1s;
+}
+
+.star-two {
+    top: 20px;
+    right: 20%;
+    animation-delay: 1.5s;
+}
+
+.world-small {
+    color: #d77ba4;
+    font-size: 13px;
+    font-style: italic;
+    margin-top: 15px;
+}
+
+@keyframes moonFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* FINAL SCENE */
+
+.final-scene {
+    width: 94%;
+    max-width: 650px;
+    animation: sceneEnter 1s ease both;
+}
+
+.final-art-container {
+    width: 100%;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 3px solid #f5b1ce;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px #e9a0c933;
+}
+
+.final-art {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.final-message {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.9;
+    white-space: pre-line;
+    margin: 18px 0;
+}
+
+.final-thanks {
+    color: var(--pink);
+    font-size: 19px;
+    margin: 25px 0;
+}
+
+#restartButton {
+    margin-top: 10px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(0);
+    }
+    50% {
+        transform: translateY(-25px) rotate(15deg);
+    }
+}
+
+@keyframes puppyBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+    .birthday-container {
+        padding: 20px 12px;
+        align-items: center;
+    }
+
+    .welcome-card {
+        width: 100%;
+        padding: 36px 20px;
+        border-radius: 24px;
+    }
+
+    .top-label,
+    .bottom-label {
+        font-size: 8px;
+        letter-spacing: 1.5px;
+    }
+
+    .welcome-card p {
+        font-size: 14px;
+    }
+
+    .boie-sprite {
+        width: 165px;
+        height: 165px;
+    }
+
+    .letter-paper {
+        width: 100%;
+        max-height: 65vh;
+        padding: 24px 20px;
+    }
+
+    .letter-paper p {
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .final-message {
+        font-size: 14px;
+    }
+
+    .floating-heart {
+        font-size: 25px;
+    }
+}
+
+@media (max-height: 700px) {
+    .birthday-container {
+        align-items: flex-start;
+    }
+
+    .welcome-card {
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+.music-toggle {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 100;
+    padding: 12px 18px;
+    border: 2px solid white;
+    border-radius: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #d75b91;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 5px 18px rgba(190, 85, 135, 0.2);
+}
+
+/* ==========================================
+   INTERACTIVE PINK ENVELOPE
+========================================== */
+
+.envelope-hint {
+    color: #c58aa5;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 12px 0 5px;
+}
+
+.envelope-button {
+    display: block;
+    width: 220px;
+    height: 165px;
+    margin: 20px auto 25px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    perspective: 900px;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 135px;
+    margin-top: 20px;
+    filter: drop-shadow(0 10px 12px rgba(190, 85, 135, 0.18));
+    transition: transform 0.3s ease;
+}
+
+.envelope-button:hover .envelope {
+    transform: translateY(-5px);
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #f7a9c8;
+    border-radius: 9px;
+}
+
+.envelope-letter {
+    position: absolute;
+    z-index: 1;
+    left: 12px;
+    right: 12px;
+    bottom: 8px;
+    height: 105px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 18px;
+    background: #fffafd;
+    border-radius: 5px;
+    color: #d77ba4;
+    font-size: 13px;
+    font-weight: 700;
+    transition: transform 0.9s ease;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: #f8bdd3;
+    clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 0 0 9px 9px;
+}
+
+.envelope-flap {
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 75px;
+    background: #ee91b6;
+    clip-path: polygon(0 0, 100% 0, 50% 100%);
+    transform-origin: top center;
+    transition: transform 0.8s ease;
+    backface-visibility: visible;
+}
+
+.envelope-seal {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 65px;
+    transform: translateX(-50%);
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff0f6;
+    color: #df6f9e;
+    font-size: 21px;
+    box-shadow: 0 3px 8px rgba(190, 85, 135, 0.2);
+    transition: opacity 0.3s ease;
+}
+
+.envelope-button.opened {
+    cursor: default;
+    pointer-events: none;
+}
+
+.envelope-button.opened .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-button.opened .envelope-letter {
+    transform: translateY(-75px);
+}
+
+.envelope-button.opened .envelope-seal {
+    opacity: 0;
+}
+
+.envelope-button.opened .envelope-front {
+    opacity: 0.9;
+}
+
+/* Letter reveal */
+
+#letterPaper {
+    animation: letterAppear 1s ease both;
+}
+
+@keyframes letterAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    .envelope-button {
+        width: 190px;
+        height: 150px;
+    }
+
+    .envelope {
+        height: 120px;
+    }
+
+    .envelope-letter {
+        height: 95px;
+    }
+}
+
+/* Envelope disappearing after opening */
+
+.envelope-button {
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.envelope-button.disappearing {
+    opacity: 0;
+    transform: translateY(-45px) scale(0.85);
+    pointer-events: none;
+}
+
+.envelope-hint {
+    transition: opacity 0.5s ease;
+}
+
+.envelope-hint.fade-out {
+    opacity: 0;
+}
+
+.letter-paper {
+    transition: box-shadow 0.5s ease;
+}
+
+.letter-paper:not([hidden]) {
+    box-shadow: 0 12px 35px rgba(190, 85, 135, 0.13);
+}
+
+/* ==========================================
+   BOIE'S GOODBYE SCENE
+========================================== */
+
+.boie-goodbye {
+    width: 190px;
+    height: 190px;
+    margin: 5px auto 12px;
+}
+
+.boie-message {
+    width: min(100%, 620px);
+    margin: 15px auto 22px;
+    padding: 20px 25px;
+    background: rgba(255, 240, 246, 0.8);
+    border: 1px solid #f6c1d7;
+    border-radius: 20px;
+    box-shadow: 0 8px 22px rgba(190, 85, 135, 0.09);
+    text-align: left;
+}
+
+#boieGoodbyeText {
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.9;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+    min-height: 80px;
+}
+
+#finalNext {
+    animation: appear 0.8s ease both;
+}
+
+@media (max-width: 600px) {
+    .boie-goodbye {
+        width: 165px;
+        height: 165px;
+    }
+
+    .boie-message {
+        padding: 18px;
+    }
+
+    #boieGoodbyeText {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+}
+/* Center Boie in the goodbye scene */
+
+.boie-goodbye-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto 10px;
+    min-height: 190px;
+}
+
+.boie-goodbye {
+    width: 190px;
+    height: 190px;
+    margin: 0 auto;
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .boie-goodbye-container {
+        min-height: 165px;
+        margin: 12px auto;
+    }
+
+    .boie-goodbye {
+        width: 165px;
+        height: 165px;
+    }
+}
+
+/* BOIE GOODBYE ANIMATION - 8 FRAMES */
+
+.boie-sprite.boie-goodbye {
+    width: 190px;
+    height: 190px;
+    margin: 0 auto;
+    background-image: url("../assets/sprites/boie_goodbye.png");
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: 800% 100%;
+    image-rendering: pixelated;
+    animation: boieGoodbyeFrames 1.4s steps(8) infinite;
+}
+
+@keyframes boieGoodbyeFrames {
+    from {
+        background-position: 0 0;
+    }
+
+    to {
+        background-position: 100% 0;
+    }
+}
